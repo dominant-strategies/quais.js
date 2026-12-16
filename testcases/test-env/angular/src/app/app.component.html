@@ -1,7 +1,9 @@
 <div>
-  <h1>quais v6 get network test</h1>
-
-  <button (click)="connect()">Connect & Find Network</button>
-
-  <p *ngIf="network">Network: {{ network.name }}</p>
+  <h1>quais network test</h1>
+  <button (click)="connect()">Connect &amp; Find Network</button>
+  @if (network(); as currentNetwork) {
+    <p>Network {{ currentNetwork.name }}</p>
+  } @else if (status()) {
+    <p role="status">{{ status() }}</p>
+  }
 </div>
